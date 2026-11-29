@@ -83,6 +83,40 @@ html, body, body * {
   -webkit-touch-callout: none;
 }
 
+
+/* Interactive research panels */
+.project{cursor:pointer;position:relative;outline:none}
+.project:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.project .projectfoot:after{content:'↗';font-size:14px;margin-left:5px;transition:transform .2s}
+.project:hover .projectfoot:after{transform:translate(3px,-3px)}
+.research-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.research-modal.open{display:flex}
+.research-dialog{position:relative;width:min(100%,760px);max-height:min(88vh,850px);overflow:auto;border:1px solid rgba(181,230,191,.23);border-radius:25px;background:radial-gradient(ellipse at 90% 0%,rgba(92,155,105,.13),transparent 38%),#101612;box-shadow:0 30px 100px rgba(0,0,0,.65);padding:clamp(22px,5vw,42px);animation:researchIn .22s ease-out}
+@keyframes researchIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.research-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.research-eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.research-close{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035);color:var(--text);font-size:22px;cursor:pointer}
+.research-dialog h2{font-size:clamp(27px,5vw,42px);margin:0;max-width:620px}
+.research-lead{margin-top:15px;color:var(--muted);font-size:14px;line-height:1.9;max-width:650px}
+.research-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.research-chip{padding:7px 11px;border:1px solid var(--line);border-radius:99px;color:#c6d2c8;background:rgba(255,255,255,.025);font-size:10px}
+.research-divider{height:1px;background:var(--line);margin:27px 0}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.research-block{padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.research-block h3{font-size:12px;color:var(--green);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.research-block p,.research-block li{color:var(--muted);font-size:12px;line-height:1.85}
+.research-block ul{padding-left:17px}
+.research-status{display:flex;align-items:center;gap:9px;margin-top:22px;color:#c6d2c8;font-size:11px}
+.research-status:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green2);box-shadow:0 0 10px var(--green2)}
+.research-note{margin-top:14px;color:#78877c;font-size:10px;line-height:1.7}
+body.modal-open{overflow:hidden}
+@media(max-width:560px){.research-modal{padding:10px;align-items:flex-end}.research-dialog{max-height:91vh;border-radius:22px 22px 14px 14px;padding:22px 18px}.research-grid{grid-template-columns:1fr}.research-top{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.research-dialog{animation:none}}
+
+/* Fixes: modal sizing on mobile browsers, scroll chaining */
+.research-dialog{max-height:min(88vh,850px);max-height:min(88dvh,850px);overscroll-behavior:contain}
+.research-modal{overscroll-behavior:contain}
+@media(max-width:560px){.research-dialog{max-height:91vh;max-height:91dvh}}
 </style>
 
 <script type="application/ld+json">
@@ -124,9 +158,9 @@ html, body, body * {
 
 <section class="content container" id="projects"><div class="sectionhead"><div><p class="num">03 / Active focus</p><h2>Building &amp; researching.</h2></div><p class="sectiondesc">Ongoing work across digital product development, AI automation, and financial market research.</p></div>
 <div class="projects">
-<article class="project"><span class="projectlabel">01 · Digital products</span><h3>Practical Apps &amp; Tools</h3><p>Lightweight, utility-focused web and mobile applications built to streamline daily workflows, tracking, and personal productivity.</p><span class="projectfoot">In active development</span></article>
-<article class="project"><span class="projectlabel">02 · Technology &amp; AI</span><h3>AI Workflows &amp; Automation</h3><p>Integrating AI-assisted systems to automate repetitive tasks, structure information, and speed up software prototyping.</p><span class="projectfoot">Research &amp; prototyping</span></article>
-<article class="project"><span class="projectlabel">03 · Markets &amp; Research</span><h3>Market Structure &amp; Journaling</h3><p>Ongoing technical research, trade performance tracking, and systematic refinement of risk and execution frameworks.</p><span class="projectfoot">Continuous research</span></article>
+<article class="project" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View research: Practical Apps and Tools" data-research="apps"><span class="projectlabel">01 · Digital products</span><h3>Practical Apps &amp; Tools</h3><p>Lightweight, utility-focused web and mobile applications built to streamline daily workflows, tracking, and personal productivity.</p><span class="projectfoot">In active development</span></article>
+<article class="project" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View research: AI Workflows and Automation" data-research="ai"><span class="projectlabel">02 · Technology &amp; AI</span><h3>AI Workflows &amp; Automation</h3><p>Integrating AI-assisted systems to automate repetitive tasks, structure information, and speed up software prototyping.</p><span class="projectfoot">Research &amp; prototyping</span></article>
+<article class="project" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View research: Market Structure and Journaling" data-research="markets"><span class="projectlabel">03 · Markets &amp; Research</span><h3>Market Structure &amp; Journaling</h3><p>Ongoing technical research, trade performance tracking, and systematic refinement of risk and execution frameworks.</p><span class="projectfoot">Continuous research</span></article>
 </div></section>
 
 <section class="content container" id="connect"><div class="sectionhead"><div><p class="num">04 / Social presence</p><h2>Find me online.</h2></div><p class="sectiondesc">Follow ongoing updates, project milestones, and market insights across my channels.</p></div>
@@ -145,7 +179,22 @@ html, body, body * {
 <section class="content container" id="contact"><div class="contactbox"><div><p class="num">05 / Get in touch</p><h2>Have an idea or project in mind?</h2><p>Reach out to collaborate on digital builds, exchange insights on AI workflows, or discuss market research.</p>
 <div class="collab-tags"><span class="collab-tag">Tech &amp; App Builds</span><span class="collab-tag">AI Workflows</span><span class="collab-tag">Market Insights</span></div>
 </div><div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:4px"><a class="btn primary" href="https://wa.me/255781861850?text=Hello%20Yakut%2C%20nimeona%20website%20yako." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="btn secondary" href="mailto:yakutikassim@gmail.com">Email ↗</a></div></div></section>
+
+
 </main>
+
+<div class="research-modal" id="researchModal" aria-hidden="true">
+  <section class="research-dialog" role="dialog" aria-modal="true" aria-labelledby="researchTitle" aria-describedby="researchLead">
+    <div class="research-top"><span class="research-eyebrow" id="researchEyebrow">Research / Overview</span><button class="research-close" id="researchClose" type="button" aria-label="Close research panel">×</button></div>
+    <h2 id="researchTitle">Research title</h2>
+    <p class="research-lead" id="researchLead"></p>
+    <div class="research-meta" id="researchMeta"></div>
+    <div class="research-divider"></div>
+    <div class="research-grid" id="researchGrid"></div>
+    <div class="research-status" id="researchStatus"></div>
+    <p class="research-note">This panel describes the current research direction and areas of investigation. It does not present unverified results or financial recommendations.</p>
+  </section>
+</div>
 
 <footer><div class="container footrow"><div><div class="footer-brand">YAKUT KASSIM HARUNA<span>.</span></div><div class="footmotto">THINK. BUILD. INVEST.</div><p class="disclaimer">Disclaimer: Content shared regarding trading, financial markets, and investments reflects personal research and perspective for informational purposes only, and does not constitute financial or investment advice.</p></div><div class="footright">© <span id="year">2026</span> Yakut Kassim Haruna<br>Powered by <strong>Germinate Tech</strong></div></div></footer>
 <button class="backtop" id="backTop" aria-label="Back to top">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -167,7 +216,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mobileMenu.hidden){mobileMenu.hidden=true;menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';menuBtn.focus()}});
 
 const revealEls=document.querySelectorAll('.box,.focus,.project,.social,.contactbox');
-if('IntersectionObserver' in window){revealEls.forEach(el=>el.classList.add('reveal'));const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});revealEls.forEach(el=>io.observe(el))}else{revealEls.forEach(el=>el.classList.add('visible'))}
+if('IntersectionObserver' in window){revealEls.forEach(el=>el.classList.add('reveal'));const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('visible');io.unobserve(t);setTimeout(()=>t.classList.remove('reveal','visible'),800)}}),{threshold:.12});revealEls.forEach(el=>io.observe(el))}else{revealEls.forEach(el=>el.classList.add('visible'))}
 
 </script>
 <script>
@@ -191,6 +240,24 @@ document.addEventListener('keydown', function(e) {
     notify('Copying text is disabled');
   }
 });
+
+
+// In-page research popups for the active focus cards
+const researchData={
+ apps:{eyebrow:'01 / Digital products',title:'Practical Apps & Tools',lead:'Exploring how lightweight digital products can solve practical problems, reduce friction in everyday workflows, and make useful tools easier to access.',tags:['Product development','Web & mobile tools','User experience'],blocks:[['Research focus','Identifying repetitive tasks and everyday workflow problems that can be improved through focused digital tools.'],['Areas of exploration','<ul><li>Simple, intuitive interface design</li><li>Tracking and personal productivity tools</li><li>Mobile-friendly web applications</li><li>Reliability, usability and performance</li></ul>'],['Development approach','Start with a clear problem, define the smallest useful solution, build a prototype, test the workflow, then refine based on practical use.'],['Intended outputs','Functional prototypes, useful applications, and streamlined digital workflows.']],status:'In active development'},
+ ai:{eyebrow:'02 / Technology & AI',title:'AI Workflows & Automation',lead:'Investigating how AI-assisted systems can organize information, support research, automate repetitive work, and accelerate software prototyping.',tags:['Artificial intelligence','Automation','Research & prototyping'],blocks:[['Research focus','Understanding where AI can add practical value in real workflows while keeping human review, accuracy and control in the process.'],['Areas of exploration','<ul><li>AI-assisted research and summarization</li><li>Workflow and task automation</li><li>Structured information extraction</li><li>Rapid software prototyping</li></ul>'],['Development approach','Map a workflow, identify suitable automation opportunities, test tools and prompts, evaluate output quality, and refine the process with human oversight.'],['Intended outputs','Repeatable AI workflows, tested prototypes, and practical automation systems.']],status:'Research & prototyping'},
+ markets:{eyebrow:'03 / Markets & research',title:'Market Structure & Journaling',lead:'A structured area of study focused on price behaviour, trade documentation, performance review, and the continuous refinement of risk and execution processes.',tags:['Market structure','Trading journal','Risk management'],blocks:[['Research focus','Studying how market conditions and execution decisions can be documented and reviewed systematically rather than relying on isolated trade outcomes.'],['Areas of exploration','<ul><li>Price action and market structure</li><li>Trade setup documentation</li><li>Risk and position management</li><li>Win rate, expectancy and performance metrics</li></ul>'],['Research approach','Record trade plans and outcomes, review patterns across a meaningful sample, compare execution against predefined rules, and document areas for improvement.'],['Intended outputs','A clearer trading journal, measurable performance reviews, and more consistent risk and execution frameworks.']],status:'Continuous research'}
+};
+const researchModal=document.getElementById('researchModal');
+const researchClose=document.getElementById('researchClose');
+const researchCards=document.querySelectorAll('[data-research]');
+let researchReturnFocus=null;
+function openResearch(key,trigger){const d=researchData[key];if(!d)return;researchReturnFocus=trigger;document.getElementById('researchEyebrow').textContent=d.eyebrow;document.getElementById('researchTitle').textContent=d.title;document.getElementById('researchLead').textContent=d.lead;const meta=document.getElementById('researchMeta');meta.textContent='';d.tags.forEach(t=>{const s=document.createElement('span');s.className='research-chip';s.textContent=t;meta.appendChild(s)});document.getElementById('researchGrid').innerHTML=d.blocks.map(b=>`<article class="research-block"><h3>${b[0]}</h3><div>${b[1]}</div></article>`).join('');document.getElementById('researchStatus').textContent=d.status;researchModal.classList.add('open');researchModal.setAttribute('aria-hidden','false');const sw=window.innerWidth-document.documentElement.clientWidth;if(sw>0)document.body.style.paddingRight=sw+'px';document.body.classList.add('modal-open');researchModal.querySelector('.research-dialog').scrollTop=0;researchClose.focus();}
+function closeResearch(){researchModal.classList.remove('open');researchModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');document.body.style.paddingRight='';if(researchReturnFocus)researchReturnFocus.focus();}
+researchCards.forEach(card=>{card.addEventListener('click',()=>openResearch(card.dataset.research,card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openResearch(card.dataset.research,card)}})});
+researchClose.addEventListener('click',closeResearch);
+researchModal.addEventListener('click',e=>{if(e.target===researchModal)closeResearch()});
+document.addEventListener('keydown',e=>{if(!researchModal.classList.contains('open'))return;if(e.key==='Escape'){closeResearch();return}if(e.key==='Tab'){const f=researchModal.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])');if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 
 </script>
 </body>
